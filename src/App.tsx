@@ -1,6 +1,7 @@
+import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import MovieDetails from "./pages/MovieDetails";
+import Home from "./Pages/Home";
+import MovieDetails from "./Pages/MovieDetails";
 
 const App = () => (
   <Router>
