@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Movie } from "../types/movieType";
 import MovieCard from "../component/MovieCard";
 import "../pages/Home.css"; // ✅ Reuse Home styles

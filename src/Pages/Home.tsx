@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Movie } from "../types/movieType";
 import { fetchMovies } from "../utils/api";
 import MovieCard from "../component/MovieCard";
