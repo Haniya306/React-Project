@@ -44,11 +44,9 @@ const Home = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <button>SEARCH</button>
       </div>
       <div className="nav-right">
         <span>Account</span>
-        <img src="https://i.pravatar.cc/30" alt="profile" />
       </div>
     </header>
   );
