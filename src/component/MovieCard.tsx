@@ -1,4 +1,3 @@
-import React from "react";
 import type { Movie } from "../types/movieType";
 import { Link } from "react-router-dom";
 
