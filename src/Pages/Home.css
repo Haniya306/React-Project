@@ -6,7 +6,7 @@
   padding-bottom: 40px;
 }
 
-/* ====== Navbar Styles ====== */
+/* ===== Navbar (always inline) ===== */
 .navbar {
   background-color: #0a0f1c;
   color: white;
@@ -17,7 +17,13 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* Force single line */
+  overflow-x: auto;
+  gap: 20px;
+}
+
+.navbar::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-left,
@@ -25,8 +31,8 @@
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 16px;
+  white-space: nowrap; /* Prevent wrapping */
 }
 
 .nav-center input {
@@ -35,7 +41,7 @@
   border: none;
   outline: none;
   font-size: 14px;
-  min-width: 160px;
+  min-width: 150px;
 }
 
 .nav-center button {
@@ -56,7 +62,7 @@
   border: 1px solid white;
 }
 
-/* ====== Section Layout ====== */
+/* ===== Sections ===== */
 .section {
   padding: 0 20px;
   margin-bottom: 40px;
@@ -67,10 +73,10 @@
   margin-bottom: 20px;
 }
 
-/* ====== Movie Grid Layout ====== */
+/* ===== Movie Cards ===== */
 .movie-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 20px;
 }
 
@@ -88,7 +94,7 @@
 
 .movie-card img {
   width: 100%;
-  height: 300px;
+  height: 260px;
   object-fit: cover;
   border-radius: 8px;
 }
@@ -96,50 +102,7 @@
 .movie-card p {
   margin-top: 10px;
   font-weight: 500;
-  font-size: 16px;
+  font-size: 15px;
 }
 
-/* ====== Responsive for Small Screens ====== */
-@media (max-width: 600px) {
-  .navbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .nav-left,
-  .nav-center,
-  .nav-right {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    width: 100%;
-    gap: 12px;
-  }
-
-  .nav-center {
-    width: 100%;
-  }
-
-  .nav-center input {
-    width: 100%;
-    border-radius: 20px;
-  }
-
-  .nav-center button {
-    width: auto;
-    border-radius: 20px;
-    margin-left: 4px;
-  }
-
-  .movie-card img {
-    height: 220px;
-  }
-
-  .section h3 {
-    font-size: 18px;
-  }
-
-  .movie-card p {
-    font-size: 14px;
-  }
-}
+/* 🔁 No media query needed to fix navbar */
