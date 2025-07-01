@@ -6,42 +6,46 @@
   padding-bottom: 40px;
 }
 
-/* ===== Navbar (always inline) ===== */
+/* ====== Navbar ====== */
 .navbar {
   background-color: #0a0f1c;
-  color: white;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 15px 20px;
+  justify-content: space-between;
+  padding: 15px 30px;
   position: sticky;
   top: 0;
   z-index: 10;
-  flex-wrap: nowrap; /* Force single line */
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-left {
+  display: flex;
   gap: 20px;
+  flex: 1;
+  flex-wrap: wrap;
 }
 
-.navbar::-webkit-scrollbar {
-  display: none;
+.nav-link {
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.nav-left,
-.nav-center,
-.nav-right {
+.nav-center {
   display: flex;
   align-items: center;
-  gap: 16px;
-  white-space: nowrap; /* Prevent wrapping */
+  gap: 8px;
 }
 
 .nav-center input {
-  padding: 8px 12px;
+  padding: 8px 14px;
   border-radius: 20px 0 0 20px;
   border: none;
   outline: none;
   font-size: 14px;
-  min-width: 150px;
+  min-width: 160px;
 }
 
 .nav-center button {
@@ -54,6 +58,16 @@
   cursor: pointer;
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-right span {
+  font-weight: 500;
+}
+
 .nav-right img {
   width: 30px;
   height: 30px;
@@ -62,18 +76,18 @@
   border: 1px solid white;
 }
 
-/* ===== Sections ===== */
+/* ====== Sections ====== */
 .section {
-  padding: 0 20px;
+  padding: 0 30px;
   margin-bottom: 40px;
 }
 
 .section h3 {
   font-size: 20px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
-/* ===== Movie Cards ===== */
+/* ====== Movie Grid ====== */
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -94,7 +108,7 @@
 
 .movie-card img {
   width: 100%;
-  height: 260px;
+  height: 240px;
   object-fit: cover;
   border-radius: 8px;
 }
@@ -102,7 +116,51 @@
 .movie-card p {
   margin-top: 10px;
   font-weight: 500;
-  font-size: 15px;
+  font-size: 14px;
 }
 
-/* 🔁 No media query needed to fix navbar */
+/* ====== Responsive Fix: Force 4 Cards in Row on Mobile ====== */
+@media (max-width: 768px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr); /* Show 2 per row on mid screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr); /* Show 2 per row on small mobile */
+  }
+
+  .nav-left,
+  .nav-center,
+  .nav-right {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .nav-center {
+    width: 100%;
+  }
+
+  .nav-center input {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .nav-center button {
+    width: auto;
+    border-radius: 20px;
+    margin-left: 4px;
+  }
+
+  .movie-card img {
+    height: 180px;
+  }
+}
